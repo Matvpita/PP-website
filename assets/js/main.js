@@ -1,6 +1,7 @@
 const siteData = {
   name: "ProPoint Plumbing Services",
-  phone: "064 654 9279",
+  phoneDisplay: "064 654 9279",
+  phoneLink: "0646549279",
   whatsapp: "27646549279",
   address:
     "Kildrummy Mews, 2, 22 Brackenhill Rd, Paulshof, Johannesburg, 2191, South Africa",
@@ -22,7 +23,6 @@ const buildHeader = () => `
         <a href="index.html#reviews" data-nav="reviews">Reviews</a>
         <a href="index.html#contact" data-nav="contact">Contact</a>
       </nav>
-      <a class="btn btn-primary" href="tel:${siteData.phone}">Call Now</a>
     </div>
   </header>
 `;
@@ -33,20 +33,16 @@ const buildFooter = () => `
       <div>
         <h4>${siteData.name}</h4>
         <p>${siteData.address}</p>
-        <p>Phone: <a href="tel:${siteData.phone}">${siteData.phone}</a></p>
+        <p>Phone: <a href="tel:${siteData.phoneLink}">${siteData.phoneDisplay}</a></p>
       </div>
       <div>
         <h4>Hours</h4>
-        <p>${siteData.hours}</p>
+        <p>Open Mon - Fri: 7:00 - 16:30</p>
+        <p>Closed Sat &amp; Sun</p>
       </div>
       <div>
         <h4>Service Areas</h4>
         <p>${siteData.areas}</p>
-      </div>
-      <div>
-        <h4>Links</h4>
-        <p><a href="privacy.html">Privacy</a></p>
-        <p><a href="contact.html">Contact</a></p>
       </div>
     </div>
   </footer>
@@ -119,7 +115,7 @@ const initMobileBar = () => {
   const bar = document.createElement("div");
   bar.className = "mobile-action-bar";
   bar.innerHTML = `
-    <a href="tel:${siteData.phone}">Call</a>
+    <a href="tel:${siteData.phoneLink}">Call</a>
     <a href="https://wa.me/${siteData.whatsapp}" target="_blank" rel="noopener">WhatsApp</a>
     <a href="#quote" class="primary" data-quote>Quote</a>
   `;
